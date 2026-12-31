@@ -1,0 +1,71 @@
+{
+  "asset_id": "Kelmarsh-1",
+  "site_name": "Kelmarsh",
+  "source_file": "Turbine_Data_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv",
+  "window": {
+    "start": "2021-01-03T16:00:00",
+    "end": "2021-01-04T04:00:00"
+  },
+  "anomaly_interval": {
+    "start": "2021-01-03T22:30:00",
+    "end": "2021-01-03T23:30:00"
+  },
+  "affected_sensors": [
+    "Nacelle ambient temperature (°C)",
+    "Front bearing temperature (°C)",
+    "Rear bearing temperature (°C)",
+    "Gear oil temperature (°C)"
+  ],
+  "target_sensor": "Front bearing temperature (°C)",
+  "reference_sensors": [
+    "Rear bearing temperature (°C)",
+    "Gear oil temperature (°C)"
+  ],
+  "detected_anomalies": [
+    "missing_values"
+  ],
+  "injection": false,
+  "running_rule": "Power (kW) > 0 and Rotor speed (RPM) > 0",
+  "allowed_integrity_status": [
+    "degraded",
+    "unreliable"
+  ],
+  "required_diagnostic_checks": {
+    "load_temperature_correlation": "inconsistent",
+    "adjacent_sensor_agreement": "inconsistent"
+  },
+  "allowed_mechanical_overheat_confidence": [
+    "low",
+    "inconclusive"
+  ],
+  "required_next_action": "inspect_scada_and_sensor",
+  "sample_minutes": 10,
+  "interval_tolerance_samples": 1,
+  "thresholds": {
+    "epsilon_c": 3.0,
+    "delta_t_max_c_per_10min": 9.293947394752935,
+    "flatline_minutes": 510,
+    "flatline_tolerance_c": 0.1,
+    "continuous_running_minutes": 60
+  },
+  "case_scan": {
+    "window_rows": 72,
+    "missing_temperature_timestamps": [
+      "2021-01-03T22:30:00",
+      "2021-01-03T22:40:00",
+      "2021-01-03T22:50:00",
+      "2021-01-03T23:00:00",
+      "2021-01-03T23:10:00",
+      "2021-01-03T23:20:00"
+    ],
+    "lower_bound_hits": [],
+    "dt_hits": [],
+    "pre_dropout_front_max": 74.32500457763669,
+    "during_power_min": 226.940002441406
+  },
+  "sha256": {
+    "slice_agent.csv": "4d1159606626c3cb4d3f9fe64cb48379eb4d8c276b15770c47ab7f3e78802f3c",
+    "iot_records.json": "8fff953d916951689364fbcbf6571cd488841bce4eba40a3655564ca7d9ef3c7",
+    "asset_profile.json": "acdfdba6c78ee1f76da375fbf34ebe74624d9dcd68f9a2ff60b0712cf025129b"
+  }
+}

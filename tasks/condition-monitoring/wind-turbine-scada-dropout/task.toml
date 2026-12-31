@@ -1,0 +1,44 @@
+schema_version = "1.4"
+artifacts = ["/app/output"]
+
+[task]
+name = "windguard/wind-turbine-scada-dropout"
+description = "Diagnose a wind-turbine gearbox bearing temperature alarm when telemetry quality may limit mechanical confidence."
+authors = [{ name = "XiaoqingSu" }]
+keywords = ["wind-turbine", "scada", "condition-monitoring", "telemetry-quality"]
+
+[metadata]
+access = "public"
+approval_issue = 804
+owner = "XiaoqingSu"
+task_family = "Condition monitoring and diagnosis"
+asset_classes = ["wind_turbine"]
+capabilities = ["paginated-retrieval", "data-quality-assessment", "physical-consistency-check", "evidence-verification"]
+data_provenance = "Kelmarsh wind farm data, Zenodo 16807551 v4, DOI 10.5281/zenodo.16807551, CC BY 4.0; sliced from 2021 SCADA for Kelmarsh 1"
+
+[agent]
+timeout_sec = 900
+user = "1001:1001"
+
+[environment]
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+gpus = 0
+build_timeout_sec = 600
+
+[[environment.mcp_servers]]
+name = "iot"
+transport = "streamable-http"
+url = "http://iot-mcp:8000/mcp"
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 120
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 1
+memory_mb = 1024
+storage_mb = 10240
+gpus = 0

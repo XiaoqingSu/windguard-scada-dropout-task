@@ -1,0 +1,19 @@
+[
+  {
+    "assetnum": "Kelmarsh-1",
+    "description": "Kelmarsh 1 Senvion MM92",
+    "siteid": "Kelmarsh",
+    "status": "OPERATING",
+    "assettype": "WIND_TURBINE",
+    "manufacturer": "Senvion",
+    "sensors": [
+      "Nacelle ambient temperature (°C)",
+      "Front bearing temperature (°C)",
+      "Rear bearing temperature (°C)",
+      "Gear oil temperature (°C)",
+      "Power (kW)",
+      "Wind speed (m/s)",
+      "Rotor speed (RPM)"
+    ]
+  }
+]

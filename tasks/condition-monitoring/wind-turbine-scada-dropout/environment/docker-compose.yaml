@@ -1,0 +1,78 @@
+# Follows runtime/isolation/compose.yaml: the agent reaches IoT MCP, never CouchDB.
+# Passwords are throwaway values for a database that lives only as long as the trial.
+services:
+  workspace-init:
+    image: assetopsbench/runtime:base
+    network_mode: none
+    user: "0:0"
+    cap_drop: [ALL]
+    cap_add: [CHOWN, FOWNER]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    command: ["python", "-c", "import os; os.chmod('/workspace-share', 0o770); os.chown('/workspace-share', 1001, 1001)"]
+    volumes: ["exchange:/workspace-share"]
+  main:
+    user: "1001:1001"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [agent]
+    volumes: ["exchange:/workspace-share"]
+    depends_on:
+      iot-mcp: {condition: service_healthy}
+      workspace-init: {condition: service_completed_successfully}
+  couchdb:
+    image: couchdb:3.5
+    environment:
+      COUCHDB_USER: admin
+      COUCHDB_PASSWORD: kelmarsh-admin-password
+    networks: [database]
+    volumes: ["database:/opt/couchdb/data"]
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://localhost:5984/_up"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  seed:
+    build: {context: seed}
+    user: "1001:1001"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      COUCHDB_URL: http://couchdb:5984
+      COUCHDB_USERNAME: admin
+      COUCHDB_PASSWORD: kelmarsh-admin-password
+      RUNTIME_PASSWORD: kelmarsh-runtime-password
+    networks: [database]
+    depends_on:
+      couchdb: {condition: service_healthy}
+  iot-mcp:
+    image: assetopsbench/runtime:base
+    command: ["python", "-m", "servers.http", "--server", "iot", "--host", "0.0.0.0", "--port", "8000", "--allowed-host", "iot-mcp:8000"]
+    user: "1001:1001"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs: [/tmp]
+    environment:
+      COUCHDB_URL: http://couchdb:5984
+      COUCHDB_USERNAME: runtime
+      COUCHDB_PASSWORD: kelmarsh-runtime-password
+    sysctls:
+      net.ipv4.ip_forward: "0"
+      net.ipv6.conf.all.forwarding: "0"
+    networks: [agent, database]
+    volumes: ["exchange:/workspace-share"]
+    depends_on:
+      seed: {condition: service_completed_successfully}
+      workspace-init: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('localhost', 8000), 2).close()"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+networks:
+  agent: {internal: true}
+  database: {internal: true}
+volumes:
+  exchange:
+  database:

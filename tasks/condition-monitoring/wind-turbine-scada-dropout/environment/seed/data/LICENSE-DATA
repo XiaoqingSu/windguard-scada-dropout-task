@@ -1,0 +1,25 @@
+Kelmarsh slice data license
+
+The telemetry slice, IoT records, and asset profile in this directory are derived
+from Kelmarsh wind farm data:
+
+  Plumley, Charlie; Takeuchi, Roberta
+  Cubico Sustainable Investments Ltd
+  Zenodo record 16807551, version v4
+  DOI: 10.5281/zenodo.16807551
+  License: Creative Commons Attribution 4.0 International
+  https://creativecommons.org/licenses/by/4.0/
+
+Modifications:
+
+- Only Kelmarsh 1 SCADA from 2021-01-03T16:00:00 to 2021-01-04T04:00:00 UTC is kept.
+- Seven channels are retained: nacelle ambient temperature, front bearing
+  temperature, rear bearing temperature, gear oil temperature, power, wind speed,
+  and rotor speed.
+- Timestamps are rewritten as ISO 8601 without changing the original UTC values.
+- Missing Greenbyte NaN values are stored as JSON null.
+- No synthetic values were injected. The 2021-01-03 temperature-channel gap is
+  present in the source SCADA.
+
+These derived files remain under CC BY 4.0. Attribute Plumley, Takeuchi, and
+Cubico Sustainable Investments Ltd, keep the DOI, and indicate modifications.
